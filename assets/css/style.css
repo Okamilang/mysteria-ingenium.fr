@@ -1,0 +1,500 @@
+/* =========================================================
+   MYSTERIA INGENIUM — feuille de style principale
+   ========================================================= */
+
+/* ---------- POLICES (auto-hébergées) ---------- */
+@font-face{
+  font-family:"Cinzel";
+  src:url("../fonts/cinzel.woff2") format("woff2");
+  font-weight:400 700;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Aboreto";
+  src:url("../fonts/aboreto.woff2") format("woff2");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Almarai";
+  src:url("../fonts/almarai-400.woff2") format("woff2");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Almarai";
+  src:url("../fonts/almarai-700.woff2") format("woff2");
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+}
+
+/* ---------- VARIABLES ---------- */
+:root{
+  --bg:#000;
+  --text:#636363;
+  --white:#fff;
+  --sep:#eee;
+  --bordeaux:#8c1c2b;
+  --bordeaux-clair:#b02a3d;
+
+  --font-title:"Cinzel",serif;
+  --font-nav:"Aboreto",cursive;
+  --font-body:"Almarai",sans-serif;
+
+  --header-h:94px;
+  --footer-h:140px;
+  --content-max:1567px;
+  --gutter:32px;
+}
+
+/* ---------- BASE ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block;}
+a{text-decoration:none;color:inherit;}
+button{font:inherit;}
+
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:999;
+  background:#fff;color:#000;padding:8px 16px;
+}
+.skip-link:focus{left:8px;top:8px;}
+
+/* ---------- HEADER ---------- */
+.site-header{
+  position:relative;
+  height:var(--header-h);
+  background-color:#fff;
+  background-image:url("../img/header-tentacle.png");
+  background-size:cover;
+  background-position:100% 42%;
+  background-repeat:no-repeat;
+  z-index:50;
+}
+.header-inner{
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding:0 var(--gutter);
+}
+.brand img{
+  width:auto;
+  height:46px;          /* logo réduit — ratio naturel conservé */
+  object-fit:contain;
+}
+
+.main-nav ul{
+  list-style:none;margin:0;padding:0;
+  display:flex;align-items:center;gap:40px;
+}
+.main-nav a{
+  position:relative;
+  display:inline-block;
+  font-family:var(--font-nav);
+  font-size:17px;
+  letter-spacing:1.156px;
+  text-transform:uppercase;
+  color:#e7e7e7;
+  white-space:nowrap;
+  padding:6px 2px;
+  transition:color .3s ease,text-shadow .3s ease,transform .3s ease;
+}
+
+/* trait bordeaux qui se déploie du centre vers les bords */
+.main-nav a::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:0;
+  width:0;
+  height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--bordeaux-clair),transparent);
+  transform:translateX(-50%);
+  transition:width .35s cubic-bezier(.22,.8,.28,1);
+}
+.main-nav a:hover,
+.main-nav a:focus-visible{
+  color:var(--bordeaux-clair);
+  text-shadow:0 0 12px rgba(176,42,61,.45);
+}
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after{width:100%;}
+
+/* page courante : nettement grisée, non cliquable visuellement */
+.main-nav a[aria-current="page"]{
+  color:#8a8a8a;
+  cursor:default;
+}
+.main-nav a[aria-current="page"]::after{
+  width:100%;
+  background:linear-gradient(90deg,transparent,#6a6a6a,transparent);
+}
+.main-nav a[aria-current="page"]:hover{
+  color:#8a8a8a;
+  text-shadow:none;
+}
+.main-nav a[aria-current="page"]:hover::after{
+  background:linear-gradient(90deg,transparent,#6a6a6a,transparent);
+}
+
+.header-actions{display:flex;align-items:center;gap:14px;}
+
+.journal-btn{
+  width:34px;height:34px;
+  padding:0;border:0;background:none;cursor:pointer;
+  transition:transform .25s ease;
+}
+.journal-btn:hover{transform:rotate(-6deg) scale(1.08);}
+.journal-btn img{width:100%;height:100%;object-fit:contain;}
+
+.socials{display:flex;gap:8px;}
+.socials a{
+  width:24px;height:24px;border-radius:4px;
+  display:grid;place-items:center;
+  background:#2b2b2b;color:#dcdcdc;
+  transition:background .2s ease,color .2s ease;
+}
+.socials a:hover{background:#fff;color:#000;}
+.socials svg{width:13px;height:13px;fill:currentColor;}
+
+.nav-toggle{
+  display:none;
+  padding:8px;border:0;background:none;cursor:pointer;
+}
+.nav-toggle span{
+  display:block;width:24px;height:2px;
+  background:#fff;margin:5px 0;
+  transition:transform .3s ease,opacity .3s ease;
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  min-height:1010px;
+  display:flex;
+  flex-direction:column;
+  padding:0 24px;
+  background-image:url("../img/hero-bg.jpeg");
+  background-size:cover;
+  background-position:51% 47%;
+  background-repeat:no-repeat;
+}
+.hero h1{
+  margin:0;
+  font-family:var(--font-title);
+  font-weight:400;
+  font-size:64px;
+  line-height:96px;
+  color:var(--white);
+  text-align:center;
+  text-shadow:4px 5px 1px rgba(0,0,0,.2);
+}
+.hero .tagline{
+  margin:0;
+  font-family:var(--font-title);
+  font-weight:400;
+  font-size:25px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--white);
+  text-align:center;
+  text-shadow:4px 3px 5px rgba(255,255,255,.55);
+}
+.hero-sep{
+  width:100%;
+  max-width:1222px;
+  margin:26px auto 0;
+  border:0;
+  border-top:1px solid var(--sep);
+  opacity:.85;
+}
+
+/* ---------- CARTES ---------- */
+.cards{
+  width:100%;
+  max-width:var(--content-max);
+  margin:auto auto 0;
+  padding-bottom:64px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  column-gap:64px;
+}
+.card{text-align:center;}
+
+/* Titre : contour noir pour rester lisible sur le fond photo */
+.card h2{
+  margin:0 0 12px;
+  font-family:var(--font-title);
+  font-weight:700;
+  font-size:28px;
+  line-height:1.5;
+  text-transform:uppercase;
+  color:var(--white);
+  -webkit-text-stroke:.6px rgba(0,0,0,.85);
+  paint-order:stroke fill;
+  text-shadow:
+    0 1px 2px rgba(0,0,0,.9),
+    0 0 14px rgba(0,0,0,.65);
+  transition:color .4s ease,text-shadow .4s ease,letter-spacing .4s ease;
+}
+
+/* Vignette : cadre "dossier d'enquête" */
+.card-thumb{
+  position:relative;
+  display:block;
+  width:340px;max-width:100%;
+  margin:0 auto;
+  overflow:hidden;
+  background:#000;
+  box-shadow:0 6px 22px rgba(0,0,0,.55);
+  transition:transform .55s cubic-bezier(.22,.8,.28,1),
+             box-shadow .55s ease;
+}
+
+.card-thumb img{
+  width:340px;height:256px;max-width:100%;
+  object-fit:cover;
+  filter:grayscale(.45) brightness(.82) contrast(1.05);
+  transform:scale(1);
+  transition:transform .7s cubic-bezier(.22,.8,.28,1),
+             filter .6s ease;
+}
+
+/* voile sombre qui se lève */
+.card-thumb::before{
+  content:"";
+  position:absolute;inset:0;z-index:2;
+  background:
+    radial-gradient(120% 90% at 50% 50%, transparent 35%, rgba(0,0,0,.55) 100%),
+    linear-gradient(0deg, rgba(0,0,0,.35), rgba(0,0,0,0) 60%);
+  opacity:1;
+  transition:opacity .6s ease;
+  pointer-events:none;
+}
+
+/* liseré bordeaux qui se dessine à l'intérieur */
+.card-thumb::after{
+  content:"";
+  position:absolute;
+  inset:10px;
+  z-index:3;
+  border:1px solid rgba(176,42,61,0);
+  box-shadow:inset 0 0 24px rgba(0,0,0,.4);
+  opacity:0;
+  transform:scale(1.04);
+  transition:opacity .5s ease,transform .5s cubic-bezier(.22,.8,.28,1),border-color .5s ease;
+  pointer-events:none;
+}
+
+/* --- états au survol --- */
+.card-thumb:hover,
+.card-thumb:focus-visible{
+  transform:translateY(-8px);
+  box-shadow:
+    0 18px 40px rgba(0,0,0,.7),
+    0 0 0 1px rgba(176,42,61,.35),
+    0 0 26px rgba(140,28,43,.35);
+}
+.card-thumb:hover img,
+.card-thumb:focus-visible img{
+  transform:scale(1.08);
+  filter:grayscale(0) brightness(1.02) contrast(1.02);
+}
+.card-thumb:hover::before,
+.card-thumb:focus-visible::before{opacity:.25;}
+
+.card-thumb:hover::after,
+.card-thumb:focus-visible::after{
+  opacity:1;
+  transform:scale(1);
+  border-color:rgba(176,42,61,.75);
+}
+
+/* le titre réagit aussi quand on survole la carte */
+.card:hover h2{
+  color:#f3e7e9;
+  letter-spacing:.5px;
+  text-shadow:
+    0 1px 2px rgba(0,0,0,.9),
+    0 0 18px rgba(140,28,43,.75);
+}
+
+@media (prefers-reduced-motion:reduce){
+  .card-thumb,.card-thumb img,.card-thumb::before,.card-thumb::after,
+  .card h2,.main-nav a,.main-nav a::after{transition:none;}
+}
+
+/* ---------- FOOTER ---------- */
+.site-footer{
+  position:relative;
+  min-height:var(--footer-h);
+  display:flex;
+  align-items:center;
+  background-color:#000;
+  background-image:url("../img/footer-tentacle.png");
+  background-size:100% auto;   /* bandeau 4800x219 : pas d'étirement vertical */
+  background-position:center top;
+  background-repeat:no-repeat;
+  z-index:2;
+}
+
+.footer-inner{
+  width:100%;
+  max-width:1100px;
+  margin:0 auto;
+  padding:30px var(--gutter) 26px;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:center;
+  column-gap:44px;
+  row-gap:16px;
+}
+
+/* Logo : 75x107 en natif, on garde le ratio */
+.footer-logo{grid-row:span 2;}
+.footer-logo img{
+  width:auto;
+  height:64px;
+  opacity:.9;
+  transition:opacity .3s ease;
+}
+.footer-logo:hover img{opacity:1;}
+
+/* Navigation */
+.footer-nav ul{
+  list-style:none;margin:0;padding:0;
+  display:flex;flex-wrap:wrap;
+  align-items:center;
+  gap:10px 26px;
+}
+.footer-nav a{
+  position:relative;
+  font-family:var(--font-nav);
+  font-size:12px;
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+  color:#c4c4c4;
+  transition:color .3s ease;
+}
+.footer-nav a::after{
+  content:"";
+  position:absolute;left:0;bottom:-4px;
+  width:0;height:1px;
+  background:var(--bordeaux-clair);
+  transition:width .3s ease;
+}
+.footer-nav a:hover{color:var(--bordeaux-clair);}
+.footer-nav a:hover::after{width:100%;}
+
+/* Ligne légale */
+.footer-links{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 18px;
+  padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.08);
+  font-size:12px;
+  letter-spacing:.3px;
+  color:#7d7d7d;
+}
+.footer-links a{transition:color .25s ease;}
+.footer-links a:hover{color:var(--bordeaux-clair);}
+.footer-links .dot{
+  width:3px;height:3px;border-radius:50%;
+  background:#4a4a4a;
+  display:inline-block;
+}
+.footer-links .copy{margin-left:auto;color:#6a6a6a;}
+
+/* ---------- JOURNAL (papier flottant) ---------- */
+.journal-overlay{
+  position:fixed;inset:0;z-index:200;
+  display:grid;place-items:center;
+  padding:32px;
+  background:rgba(0,0,0,.72);
+  backdrop-filter:blur(3px);
+  opacity:0;visibility:hidden;
+  transition:opacity .35s ease,visibility .35s ease;
+}
+.journal-overlay.open{opacity:1;visibility:visible;}
+.journal-overlay img{
+  max-height:88vh;width:auto;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+  transform:translateY(24px) rotate(-1.5deg) scale(.96);
+  transition:transform .45s cubic-bezier(.2,.9,.3,1.2);
+}
+.journal-overlay.open img{transform:none;}
+.journal-close{
+  position:absolute;top:24px;right:32px;
+  border:0;background:none;cursor:pointer;
+  color:#fff;font-size:36px;line-height:1;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1600px){
+  .cards{column-gap:40px;padding-left:24px;padding-right:24px;}
+  .card-thumb,.card-thumb img{width:100%;}
+}
+@media (max-width:1100px){
+  .main-nav ul{gap:24px;}
+  .main-nav a{font-size:15px;}
+}
+@media (max-width:900px){
+  .nav-toggle{display:block;}
+  .main-nav{
+    display:none;
+    position:absolute;top:var(--header-h);left:0;right:0;
+    padding:16px 0;
+    background:rgba(0,0,0,.96);
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:0;}
+  .main-nav a{display:block;padding:14px 24px;text-align:center;}
+
+  .hero{min-height:auto;padding-top:48px;}
+  .hero h1{font-size:34px;line-height:1.25;}
+  .hero .tagline{font-size:16px;}
+  .cards{grid-template-columns:repeat(2,1fr);column-gap:24px;row-gap:36px;padding-top:48px;}
+
+  .site-footer{background-size:cover;background-position:center;}
+  .footer-inner{
+    grid-template-columns:1fr;
+    justify-items:center;
+    text-align:center;
+    row-gap:20px;
+  }
+  .footer-logo{grid-row:auto;}
+  .footer-nav ul{justify-content:center;}
+  .footer-links{
+    justify-content:center;
+    width:100%;
+    max-width:420px;
+  }
+  .footer-links .copy{margin-left:0;width:100%;}
+}
+@media (max-width:560px){
+  .hero h1{font-size:26px;}
+  .card h2{font-size:22px;}
+  .cards{grid-template-columns:1fr;}
+  .footer-logo img{height:52px;}
+}
